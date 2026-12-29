@@ -88,8 +88,9 @@ class Broadcaster():
                          broadcast_name, program_name)
 
     def issue(self):
-        """Issues a new broadcast overriding any prior broadcast. Will raise an exception if
-        it fails.
+        """Issue a broadcast, replacing only prior broadcasts with the same name.
+
+        Raise BroadcasterIssueException on failure.
         """
         self.logger.info(
             'Issuing broadcast %s for program %s.', self.broadcast_name, self.program_name)
@@ -104,9 +105,10 @@ class Broadcaster():
             previous_broadcasts = os.listdir(self.broadcast_path)
             open(broadcast_pathname, 'a').close()
 
-            # TODO: Delete only broadcasts with a matching broadcast name. (issue 23)
             for broadcast_file in previous_broadcasts:
-                os.remove(os.path.join(self.broadcast_path, broadcast_file))
+                parts = broadcast_file.rsplit('---', 2)
+                if len(parts) == 3 and parts[0] == self.broadcast_name:
+                    os.remove(os.path.join(self.broadcast_path, broadcast_file))
 
         except Exception as exception:
             message = 'Could not create broadcast file for broadcast %s, program %s.' % (
