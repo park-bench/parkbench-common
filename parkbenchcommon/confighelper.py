@@ -339,6 +339,9 @@ class ConfigHelper():
         self.logger.debug('Reading option %s.', option_name)
         option_value = self._get_option(config_file, option_name)
 
+        if option_value is None:
+            self.logger.info('No value specified for option %s.', option_name)
+
         return option_value
 
     def _require_option(self, config_file, option_name):
