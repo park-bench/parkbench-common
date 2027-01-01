@@ -79,6 +79,7 @@ class ConfigHelperTest(unittest.TestCase):
             self.config_helper.verify_string_exists(self.config_file, name)
 
         self.logger.debug.assert_called_with('Verifying option %s.', name)
+        self.logger.info.assert_not_called()
         self.logger.error.assert_called_with(not_found_message)
 
     def test_verify_password_exists_when_password_exists(self):
@@ -477,6 +478,7 @@ class ConfigHelperTest(unittest.TestCase):
 
         self.assertEqual(value, result)
         self.logger.debug.assert_called_with('Reading option %s.', name)
+        self.logger.info.assert_called_once_with('No value specified for option %s.', name)
 
     def test_get_string_list_if_exists_when_list_of_one(self):
         name = 'get-string-list-if-exists-one-string'
@@ -572,7 +574,7 @@ class ConfigHelperTest(unittest.TestCase):
 
         self.assertEqual(value, result)
         self.logger.debug.assert_called_with('Reading option %s.', name)
-        self.logger.info.assert_called_with('Option %s: %s', name, value)
+        self.logger.info.assert_called_once_with('Option %s: %s', name, value)
 
     def test_get_string_if_exists_when_blank(self):
         name = 'get-string-if-exists-blank'
@@ -582,6 +584,7 @@ class ConfigHelperTest(unittest.TestCase):
 
         self.assertEqual(value, result)
         self.logger.debug.assert_called_with('Reading option %s.', name)
+        self.logger.info.assert_called_once_with('No value specified for option %s.', name)
 
     def test_get_string_if_exists_when_missing(self):
         name = 'get-string-if-exists-missing'
@@ -591,3 +594,4 @@ class ConfigHelperTest(unittest.TestCase):
 
         self.assertEqual(value, result)
         self.logger.debug.assert_called_with('Reading option %s.', name)
+        self.logger.info.assert_called_once_with('No value specified for option %s.', name)
